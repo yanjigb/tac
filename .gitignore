@@ -1,0 +1,104 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# MCP config (contains secrets)
+.mcp.json
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+
+# Local Netlify folder
+.netlify
+.qodo
+.unlighthouse
+
+# graphify output directory
+graphify-out/
+
+# AI factory & agent tooling dirs
+.ai-factory
+.ai-factory.json
+.hermes
+.opencode
+.qwen
+.same
+.factory
+.hallmark
+.impeccable
+.kilocode
+.codex
+.claude
+.specify
+.agents
+.unlazy
+.hermes
+.hallmark
+.mimocode
+.opecode
+.factory
+.specify
+.unlazy
+.kilocode
+
+.open-next/cache
+.open-next/server-functions/default/node_modules
+.open-next/server-functions/default/.next
+.open-next/assets
+.open-next/middleware/node_modules
+.open-next/middleware/.next
+.open-next/cloudflare-templates
+.open-next/cloudflare/next-env.mjs
+/test-results
+/show
+
+dist
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
+
+artifacts
+
+.next_backup_*
+tests/ui-ux/test-results
+.playwright-mcp
+playwright-report
+share/tests/ui-ux/test-results/ui-ux-report
+share/tests/ui-ux/test-results
+.stryker-tmp
+playwright-report

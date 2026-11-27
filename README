@@ -1,0 +1,447 @@
+# TAC - Boilerplate Opencode coding agent use vibe coding project
+
+Use for React/Nextjs project
+
+### Step 1
+- Copy all these to your project
+
+### Step 2 - install graphify skills
+- Go to https://github.com/Graphify-Labs/graphify to read guide for setup
+- Go to opencode, ask `@graphify .` no need plan mode
+
+### Step 3 - install sleev for save ultra token more than Caveman
+- Go to https://sleev.ai/, to read guide to install in opencode
+
+### Step 4 - setup docs NO NEED PLAN MODE
+- Choose model Mimo Flash free in
+- Ask the full prompt below in opencode
+
+```text
+Analyze the Codebase and Build a Complete Agent Documentation System
+
+Read and analyze the entire project codebase, then create or update all 9 agent documentation files under docs/agents/.
+
+Your goal is to build a project-specific agent documentation system that helps AI coding agents understand the architecture, follow conventions, implement features, fix bugs, navigate the codebase, and maintain code quality without repeatedly rediscovering project rules.
+
+Do not generate generic documentation. Derive everything from the actual source code, configuration, scripts, tests, and existing project structure.
+
+1. Interactive Setup: Interview Me Step by Step
+
+Before finalizing the documentation, conduct an interactive setup interview.
+
+I want to participate in defining how agents should work in this project.
+
+Follow these rules:
+
+1. First, inspect the codebase and gather all information that can be discovered automatically.
+2. Do not ask me questions whose answers are already available in the repository.
+3. Identify decisions that require my preferences, architectural intent, or team workflow.
+4. Interview me one step at a time, not with a large questionnaire.
+
+For each question:
+1. Explain the relevant context discovered in the codebase.
+2. Recommend a default based on existing project patterns.
+3. Present clear answer choices (A, B, C, etc.).
+4. Include the recommended option and briefly explain why.
+5. Allow me to provide a custom answer.
+6. Wait for my answer before proceeding to the next question.
+7. Incorporate my answers into the relevant documentation.
+8. Keep track of completed decisions so you don't ask the same question twice.
+
+Important: Do not generate all nine files with assumptions before interviewing me. You may create an initial codebase analysis, but finalize the documentation progressively as decisions are confirmed.
+
+2. Codebase Discovery
+
+Before asking questions, inspect the following:
+
+1. Project directory structure and application architecture.
+2. package.json and all available scripts.
+3. Framework, language, and major dependencies.
+4. Route definitions (use lib/routes.ts as the source of truth if it exists).
+5. Page layouts, sections, shared components, and component organization.
+6. Import/export conventions and TypeScript patterns.
+7. Styling system, design tokens, and UI component conventions.
+8. Forms, validation, and Zod schemas.
+9. Client/server component boundaries and "use client" usage.
+10. Internationalization implementation.
+11. ESLint configuration, plugins, custom rules, and overrides.
+12. Test framework, test directory structure, and existing test patterns.
+13. Test IDs, selectors, keyboard shortcuts, and accessibility conventions.
+14. GitHub integration and existing issue/label workflows.
+15. Existing docs/agents/ files and symlink targets.
+
+Use actual source files as evidence. Distinguish between:
+
+Confirmed conventions already enforced by the project.
+Existing patterns that are conventions but not enforced.
+Recommended improvements that require my approval.
+
+Never present an assumption as an existing project rule.
+
+3. Files to Generate or Update
+
+Generate and maintain the following nine files:
+
+1. docs/agents/domain.md
+
+Purpose: Define the agent's project knowledge and mandatory documentation reading order.
+
+Include:
+
+1. Which documentation files an agent must read.
+2. When each document is required.
+3. Fresh-session reading order.
+4. Task-specific reading paths (feature development, bug fixing, refactoring, testing, etc.).
+5. Project architecture overview.
+6. Critical architectural boundaries and dependencies.
+7. Important source-of-truth files.
+8. Rules for resolving conflicting documentation.
+9. Instructions for keeping documentation synchronized with code changes.
+
+Make this the primary entry point for every coding agent.
+
+2. docs/agents/CONVENTIONS.md
+
+Purpose: Provide a detailed, enforceable reference for project coding conventions.
+
+Document each convention using this structure:
+
+Field	Description
+Rule	The exact convention agents must follow
+Correct example	A real or representative project-aligned example
+Anti-pattern	An incorrect implementation
+Enforcement	ESLint, TypeScript, tests, or manual review
+Source	Relevant configuration or source file
+
+Cover at least:
+
+1. Import ordering and aliases.
+2. Exports and module organization.
+3. Component structure and naming.
+4. Props, Readonly, and TypeScript types.
+5. Styling and design-system usage.
+6. Forms and Zod validation.
+7. Routing and navigation.
+8. Server/client boundaries and `"use client"`.
+9. Internationalization (i18n).
+10. ESLint conventions.
+11. Error handling.
+12. Accessibility (a11y).
+13. Testing conventions.
+
+Only document rules relevant to the actual project. Explicitly identify conventions that are not automatically enforced.
+
+3. docs/agents/build-playbook.md
+
+Purpose: Define the standard workflow for implementing features and pages.
+
+Document this workflow:
+
+1. Read `domain.md` and all relevant documentation.
+2. Inspect the existing architecture and identify reusable components.
+3. Understand the requirements and identify affected routes.
+4. Plan the implementation.
+5. Follow existing UI, design-system, and coding conventions.
+6. Implement the feature.
+7. Add or update tests.
+8. Run relevant verification commands.
+9. Review the final diff.
+10. Update documentation when architecture or conventions change.
+
+Include:
+
+1. Feature implementation checklist.
+2. Page development checklist.
+3. Component reuse guidelines.
+4. Loading, empty, error, and success states.
+5. Responsive design and accessibility requirements.
+6. Testing expectations.
+7. Definition of Done (DoD) checklist.
+
+4. docs/agents/fix-playbook.md
+
+Purpose: Define a systematic workflow for fixing bugs and failing quality gates.
+
+Document this workflow:
+
+1. Read `domain.md` and relevant coding conventions.
+2. Reproduce the reported problem.
+3. Identify the root cause.
+4. Determine the affected subsystem or fix lane.
+5. Select the appropriate fix strategy.
+6. Implement the smallest safe correction.
+7. Add regression test coverage.
+8. Run targeted verification.
+9. Run broader quality gates when appropriate.
+10. Review the final diff and report results.
+
+Define fix lanes based on the actual project, such as:
+
+1. TypeScript and build failures.
+2. ESLint failures.
+3. Runtime errors.
+4. UI and styling bugs.
+5. Routing and navigation issues.
+6. Form and validation issues.
+7. Test failures.
+8. Accessibility (a11y) issues.
+
+Include a Definition of Done checklist.
+
+Never recommend suppressing errors, disabling rules, or weakening tests as a shortcut without explicitly justifying the trade-off.
+
+5. docs/agents/eslint-rules.md
+
+Purpose: Provide a live reference of actual ESLint rules and their current violation counts.
+
+Generate this document from:
+
+1. The actual ESLint configuration.
+2. Installed ESLint plugins and rule definitions.
+3. A real execution of pnpm lint.
+
+Include a table:
+
+Rule	Severity	Violation Count	Configuration Source
+Actual rule name	error/warn	Actual count	Config file
+
+Requirements:
+
+1. Discover the actual lint command from `package.json`.
+2. Inspect the active ESLint configuration.
+3. Execute `pnpm lint`.
+4. Capture the actual output and violation counts.
+5. Include all relevant active ESLint rules.
+6. Distinguish warnings from errors.
+7. Do not invent rule names, violation counts, or results.
+8. Clearly document ignored files and configuration overrides where relevant.
+9. Record the date of the lint baseline measurement.
+
+Violation counts must exist ONLY in this file.
+
+Do not duplicate lint violation counts in domain.md, CONVENTIONS.md, playbooks, or other documentation.
+
+If lint fails to execute, document the exact reason. Never fabricate a successful result.
+
+6. docs/agents/feature-map.md
+
+Purpose: Give agents a navigable map of the actual application.
+
+Build a route-to-implementation map:
+
+Route	Page Entry	Sections / Components	Related Tests
+
+Include:
+
+1. All discovered application routes.
+2. Route-to-page mappings.
+3. Major page sections and reusable components.
+4. Relevant hooks, utilities, and data dependencies.
+5. Related unit, integration, and E2E tests.
+6. Keyboard shortcuts and their implementation locations.
+7. Test-selector strategy (`data-testid`, accessible roles, labels, etc.).
+8. Recommended test selectors and discouraged selector patterns.
+
+Route source of truth: lib/routes.ts, if present. Otherwise, identify the actual routing mechanism.
+
+Do not invent routes, components, shortcuts, or tests.
+
+7. docs/agents/issue-tracker.md
+
+Purpose: Standardize GitHub Issues management through the gh CLI.
+
+Document the actual project workflow:
+
+1. Inspect existing issues and labels.
+2. Create a new issue when necessary.
+3. Apply appropriate labels.
+4. Assign an owner when appropriate.
+5. Update issue status and progress.
+6. Reference related issues in commits or pull requests.
+7. Close issues when the work is completed.
+
+Include:
+
+1. Verified GitHub CLI (`gh`) commands.
+2. Required authentication and repository context.
+3. Issue title and body conventions.
+4. Label selection guidelines.
+5. Assignment conventions.
+6. Linking issues to pull requests.
+7. Issue closing and verification procedures.
+
+Do not assume GitHub configuration, permissions, labels, or repository settings. Clearly distinguish verified capabilities from optional workflows.
+
+8. docs/agents/triage-labels.md
+
+Purpose: Establish a consistent issue-triage vocabulary.
+
+Review existing GitHub labels and refresh the following vocabulary:
+
+needs-triage
+needs-info
+ready-for-agent
+ready-for-human
+wontfix
+
+For each label, document:
+
+Label	Meaning	When to Apply	When to Remove	Next Action
+
+Include:
+
+1. Label lifecycle.
+2. Issue triage workflow.
+3. Agent eligibility criteria.
+4. Human escalation criteria.
+5. Duplicate and insufficient-information handling.
+6. Label transition rules.
+
+Inspect the actual repository labels before suggesting changes.
+
+Do not delete or rename existing labels without my approval.
+
+9. docs/agents/lint-baseline.json
+
+Purpose: Store the committed warning ceiling used by the lint ratchet.
+
+Requirements:
+
+1. Generate the baseline from the actual lint execution.
+2. Use the warning count measured by `pnpm lint`.
+3. Match the structure expected by the existing lint-ratchet implementation, if one exists.
+4. Inspect scripts and configuration before selecting the JSON schema.
+5. Do not invent fields or introduce an incompatible schema.
+6. Ensure the generated file contains valid JSON.
+7. Commit the currently measured warning count as the initial baseline.
+
+The baseline must represent the actual current project state, not an aspirational target.
+
+4. Symlink and File-System Safety
+
+Some files under docs/agents/ may be symlinks pointing to:
+
+share/docs/agents/
+
+Follow these rules strictly:
+
+1. Inspect every target file using `ls -la`, `readlink`, or equivalent commands.
+2. Identify symlinks, their destinations, and regular files.
+3. Preserve all existing symlinks.
+4. Write through symlinks to update their actual targets.
+5. Never delete and recreate symlinks as regular files.
+6. Fill existing local empty files in place.
+7. Inspect non-empty files before making any modifications.
+8. Do not overwrite unrelated shared documentation.
+9. Verify symlink integrity after all changes.
+
+If a target is missing, inaccessible, or outside the intended workspace, stop and ask me before making structural changes.
+
+5. Command and Evidence Requirements
+
+All documented commands must be grounded in the actual project.
+
+Before documenting a command:
+
+1. Check whether the command exists in `package.json`, project scripts, or the relevant installed CLI.
+2. Verify its supported arguments and expected behavior.
+3. Prefer existing project scripts over introducing new commands.
+4. Never invent commands such as `pnpm test:unit` unless they are explicitly defined or supported by the project.
+
+If a useful command does not exist, identify it as a proposed improvement and ask for approval before adding it.
+
+Every technical recommendation should be traceable to:
+
+1. An actual source file.
+2. An actual configuration file.
+3. An existing package script.
+4. An observed test pattern.
+5. An explicit decision made during the interview.
+
+--- 
+
+6. Execution and Verification
+
+After the interview and documentation generation:
+
+1. All nine requested documentation files exist.
+2. All documentation is based on the actual project structure and implementation.
+3. No generic filler or invented conventions remain.
+4. Fresh-session reading order is clearly defined.
+5. Build and fix playbooks contain actionable workflows.
+6. Route and component mappings reference actual project files.
+7. ESLint rules match the actual configuration.
+8. ESLint violation counts come from a real `pnpm lint` execution.
+9. `lint-baseline.json` matches the measured warning count.
+10. JSON files are syntactically valid.
+11. No documented commands are fabricated.
+12. Existing symlinks are preserved.
+13. Shared documentation targets are updated correctly.
+14. No unrelated files are modified.
+15. Final verification is completed and results are documented.
+
+Run the relevant existing project commands.
+
+At minimum:
+
+1. Execute `pnpm lint` and capture the actual results.
+2. Validate the JSON file for syntactic correctness.
+3. Verify that all nine requested files exist.
+4. Inspect symlinks and verify their destinations.
+5. Review `git diff` and `git status`.
+6. Confirm that the lint baseline matches the actual lint output.
+
+If a verification step cannot run, explain why rather than claiming success.
+
+7. Final Report
+
+When everything is complete, provide a concise report containing:
+
+1. Files created or updated: List all nine files with a brief description of each.
+2. Interview decisions: Summarize important choices made during the interview.
+3. Codebase discoveries: Document significant architectural and tooling findings.
+4. Lint results: Report actual warning and error counts, including the baseline value.
+5. Symlink status: Identify symlinked files and confirm they were preserved.
+6. Verification results: List commands executed and their pass/fail status.
+7. Outstanding issues: Identify incomplete work, blockers, or items requiring human attention.
+
+8. Most Important Execution Rules
+
+1. Inspect the repository before conducting the interview.
+2. Interview the user only after completing the initial inspection.
+3. Implement documentation progressively, validating each stage.
+4. Ask only questions that require human decisions.
+5. Ask one question at a time and wait for the user's answer.
+6. Derive all documentation from the actual repository.
+7. Preserve existing symlinks and their destinations.
+8. Never fabricate project conventions, commands, routes, ESLint rules, or lint results.
+9. Do not weaken existing quality gates to make verification pass.
+10. Keep lint violation counts exclusively in `eslint-rules.md`.
+11. Keep the lint baseline machine-readable and compatible with the actual lint-ratchet implementation.
+12. Prefer verifiable evidence over assumptions.
+13. Do not declare the work complete until all required verification has finished.
+
+Start now by inspecting the repository structure, existing agent documentation, symlinks, package scripts, routing, ESLint configuration, and test setup. Then present your initial findings and ask me the first setup question. Do not ask all questions at once.
+```
+
+## How to use
+
+### Request new task
+```text 
+What your plan for create the feature "[your_feture_request]", what subagent you will use, how much risk impact, how many context token you will use, and what the goal for the plan, what the scope/outscope
+```
+
+### Request fix bug
+```text 
+What your plan to fix this issues "[paste_your_issues]", what subagent you will use, how much risk impact, how many context token you will use, and what the goal for the plan, what the scope/outscope
+```
+
+### Request continue next step
+```text 
+What your plan for next step, what subagent you will use, how many context token you will use, how much risk impact, and what the goal for the plan, what the scope/outscope
+```
+
+## How to add new agent
+If you want add more agent, choose your agent in agent list at .opencode/agents then add it in opencode config
+
+Read more at: https://opencode.ai/docs/config/#agents

@@ -1,0 +1,23 @@
+{
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+  "conventionalCommits.scopes": [
+    "bug",
+    "ui",
+    "seo",
+    "config"
+  ],
+  "px-to-rem.px-per-rem": 16,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit"
+  },
+  "eslint.enable": true,
+  "eslint.useFlatConfig": true,
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "eslint.run": "onType",
+}

@@ -1,0 +1,1 @@
+/Users/nguyentrangiabao/Documents/dev/project/ngtrgiabao-porfolio/share/docs/agents/build-playbook.md
