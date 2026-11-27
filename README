@@ -2,18 +2,22 @@
 
 Use for React/Nextjs project
 
-### Step 1
+## Step 1
+
 - Copy all these to your project
 
-### Step 2 - install graphify skills
+## Step 2 - install graphify skills
+
 - Go to https://github.com/Graphify-Labs/graphify to read guide for setup
 - Go to opencode, ask `@graphify .` no need plan mode
 
-### Step 3 - install sleev for save ultra token more than Caveman
+## Step 3 - install sleev for save ultra token more than Caveman
+
 - Go to https://sleev.ai/, to read guide to install in opencode
 
-### Step 4 - setup docs NO NEED PLAN MODE
-- Choose model Mimo Flash free in
+## Step 4 - setup docs NO NEED PLAN MODE
+
+- Choose model Mimo Flash free in <!-- TODO: complete this instruction (text appears truncated in source) -->
 - Ask the full prompt below in opencode
 
 ```text
@@ -427,21 +431,25 @@ Start now by inspecting the repository structure, existing agent documentation, 
 ## How to use
 
 ### Request new task
-```text 
+
+```text
 What your plan for create the feature "[your_feture_request]", what subagent you will use, how much risk impact, how many context token you will use, and what the goal for the plan, what the scope/outscope
 ```
 
 ### Request fix bug
-```text 
+
+```text
 What your plan to fix this issues "[paste_your_issues]", what subagent you will use, how much risk impact, how many context token you will use, and what the goal for the plan, what the scope/outscope
 ```
 
 ### Request continue next step
-```text 
+
+```text
 What your plan for next step, what subagent you will use, how many context token you will use, how much risk impact, and what the goal for the plan, what the scope/outscope
 ```
 
 ## How to add new agent
+
 If you want add more agent, choose your agent in agent list at .opencode/agents then add it in opencode config
 
 Read more at: https://opencode.ai/docs/config/#agents
